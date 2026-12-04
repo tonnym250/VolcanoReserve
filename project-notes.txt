@@ -1,0 +1,5 @@
+VolcanoReserve Development Notes
+
+The project uses Git for version control.
+The reservation module will manage room and tour bookings.
+Changes are tracked through feature branches.
