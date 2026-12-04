@@ -28,3 +28,10 @@ Volcano Ridge Lodge & Tours.
 - scripts/: Bash automation scripts
 - backups/: Database backup storage
 - README.md: Project documentation
+
+## Development Status
+
+The project environment has been prepared.
+Linux administration, networking configuration
+and Git version control activities are being
+implemented as part of the DevOps project.
