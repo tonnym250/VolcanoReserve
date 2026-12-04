@@ -1,0 +1,25 @@
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Node.js dependencies
+node_modules/
+
+# Database backups
+backups/
+*.sql
+*.dump
+
+# Logs
+*.log
+
+# Python files
+__pycache__/
+.venv/
+
+# Test results
+coverage/
+
+# Operating system files
+.DS_Store
