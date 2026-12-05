@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183c32">
+  <title>Reservations · VolcanoReserve</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <div class="sidebar-top">
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M4 29.5 14.2 14l5 7.1 4.7-6.2L36 31H4Z" stroke="#E9D7AE" stroke-width="1.7" stroke-linejoin="round"/><path d="m14.2 14 2.2 3.1 2.8-1.6 2.6 3.3M7 34h26" stroke="#A8C2B2" stroke-width="1.5" stroke-linecap="round"/></svg></span><span><span class="brand-name">VolcanoReserve</span><span class="brand-location">Volcano Ridge Lodge</span></span></a>
+        <a class="mobile-brand" href="index.html"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M4 29.5 14.2 14l5 7.1 4.7-6.2L36 31H4Z" stroke="#E9D7AE" stroke-width="1.7" stroke-linejoin="round"/><path d="m14.2 14 2.2 3.1 2.8-1.6 2.6 3.3M7 34h26" stroke="#A8C2B2" stroke-width="1.5" stroke-linecap="round"/></svg></span><span class="brand-name">VolcanoReserve</span></a>
+      </div>
+      <div class="nav-caption">Lodge operations</div>
+      <nav class="side-nav"><a href="index.html"><span class="nav-icon" aria-hidden="true">⌂</span>Overview</a><a href="rooms.html"><span class="nav-icon" aria-hidden="true">▤</span>Rooms</a><a href="reservations.html" aria-current="page"><span class="nav-icon" aria-hidden="true">▣</span>Reservations</a><a href="activities.html"><span class="nav-icon" aria-hidden="true">⌁</span>Activities</a></nav>
+      <div class="sidebar-bottom"><div class="staff-card"><strong>Staff operations</strong><p>Guest stays are managed in the lodge database.</p></div><div class="sidebar-foot">Volcano Ridge Lodge &amp; Tours · Northern Province, Rwanda</div></div>
+    </aside>
+    <div class="main-column">
+      <header class="topbar"><div class="breadcrumbs">Lodge operations <span aria-hidden="true">/</span> <strong>Reservations</strong></div><div class="topbar-right"><span class="connection-label" data-connection>Checking service</span><span class="staff-link">Staff: <span data-staff-name>—</span></span><a class="staff-link" id="logoutButton" href="login.html">Sign out</a></div></header>
+      <main class="content" id="main">
+        <div class="page-heading"><div><div class="eyebrow">Guest stays</div><h1>Reservations</h1><p class="page-subtitle">Find upcoming stays, review booking sources and keep dates in view.</p><p class="page-subtitle" id="roomSelectionHint" role="status" hidden>No available rooms. <a class="text-link" href="rooms.html">Add a room</a> before creating a reservation.</p></div><div class="heading-actions"><button class="button button-primary" id="addReservationButton" type="button" disabled>+ New reservation</button></div></div>
+        <div class="notice" role="note"><span class="notice-icon" aria-hidden="true">i</span><p data-notice-text></p></div>
+        <div class="toolbar">
+          <label class="search-box"><span class="search-icon" aria-hidden="true">⌕</span><input id="reservationSearch" type="search" aria-label="Search reservations" placeholder="Search guest, contact, room or ID"></label>
+          <label><span class="skip-link">Filter reservations by status</span><select class="filter-select" id="reservationFilter" aria-label="Filter by reservation status"><option>All statuses</option><option>Confirmed</option><option>Pending</option><option>Checked out</option><option>Cancelled</option></select></label>
+          <span class="results-count" id="reservationCount" aria-live="polite"></span>
+        </div>
+        <section class="panel table-panel" aria-label="Reservation records">
+          <div class="panel-head"><div><h2 class="panel-title">Guest stays</h2><p class="panel-kicker">Booking sources: Phone, WhatsApp, Email and Walk-in</p></div></div>
+          <div class="table-wrap"><table><thead><tr><th scope="col">Guest / contact</th><th scope="col">Room</th><th scope="col">Stay dates</th><th scope="col">Source</th><th scope="col">Status</th><th scope="col"><span class="skip-link">Actions</span></th></tr></thead><tbody id="reservationsBody"></tbody></table></div>
+        </section>
+        <footer class="page-footer"><span>VolcanoReserve · Staff operations</span><span>Reservation records are loaded from the database</span></footer>
+      </main>
+    </div>
+  </div>
+  <dialog class="form-dialog" id="editorDialog" aria-labelledby="dialogTitle" aria-describedby="dialogDescription">
+    <div class="dialog-head"><div><h2 id="dialogTitle">Reservation editor</h2><p id="dialogDescription"></p></div><button class="icon-button" type="button" aria-label="Close dialog" onclick="document.getElementById('editorDialog').close()">×</button></div>
+    <div class="dialog-content"><form id="editorForm"><div class="form-grid" id="dialogFields"></div><p class="dialog-note">Room conflicts and date rules are checked by the application before saving.</p><div class="dialog-actions"><button class="button button-secondary" type="button" onclick="document.getElementById('editorDialog').close()">Close</button><button class="button button-primary" type="submit">Save changes</button></div></form></div>
+  </dialog>
+  <div class="toast-region" aria-live="polite" aria-atomic="false"></div>
+</body>
+</html>

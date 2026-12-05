@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183c32">
+  <title>Staff sign-in · VolcanoReserve</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body class="login-body">
+  <main class="login-shell" aria-label="Staff sign-in">
+    <section class="login-brand-panel">
+      <div class="login-brand-content">
+        <a class="brand" href="index.html" aria-label="VolcanoReserve overview">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M4 29.5 14.2 14l5 7.1 4.7-6.2L36 31H4Z" stroke="#E9D7AE" stroke-width="1.7" stroke-linejoin="round"/><path d="m14.2 14 2.2 3.1 2.8-1.6 2.6 3.3M7 34h26" stroke="#A8C2B2" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+          <span><span class="brand-name">VolcanoReserve</span><span class="brand-location">Volcano Ridge Lodge</span></span>
+        </a>
+        <h1>Welcome back to the ridge.</h1>
+        <p>A calm place to keep room stays and guided outings in step.</p>
+        <svg class="login-ridge" viewBox="0 0 360 130" fill="none" aria-hidden="true">
+          <path d="M7 103 72 49l32 27L145 23l43 57 37-36 128 59" stroke="#E5D5AE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M3 112c49-17 91-14 129-2 48 15 91 14 131-2 29-11 58-12 92-4M7 124c46-12 88-10 124 1 47 15 93 13 137-2 30-10 57-10 84-3" stroke="#AAC1B1" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="login-brand-foot">Volcano Ridge Lodge &amp; Tours · Northern Province, Rwanda</div>
+    </section>
+    <section class="login-form-panel">
+      <span class="connection-label" style="align-self:flex-start">Staff access</span>
+      <h2>Staff sign-in</h2>
+      <p>Sign in with your lodge staff account to manage reservations and activities.</p>
+      <form class="login-form" id="loginForm">
+        <div class="field"><label for="username">Staff username</label><input id="username" name="username" autocomplete="username" placeholder="e.g. lodge.manager" required></div>
+        <div class="field"><label for="password">Password</label><div class="password-wrap"><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter password" required><button class="password-toggle" id="passwordToggle" type="button" aria-label="Show password">Show</button></div></div>
+        <button class="button button-primary" type="submit">Sign in <span aria-hidden="true">→</span></button>
+      </form>
+      <div class="login-notice"><strong>Staff access only.</strong> Contact the system administrator if you need an account or password reset.</div>
+      <a class="login-back" href="index.html">← Return to operations overview</a>
+    </section>
+  </main>
+  <div class="toast-region" aria-live="polite" aria-atomic="false"></div>
+</body>
+</html>

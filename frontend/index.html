@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183c32">
+  <title>Operations overview · VolcanoReserve</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <div class="sidebar-top">
+        <a class="brand" href="index.html" aria-label="VolcanoReserve dashboard">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M4 29.5 14.2 14l5 7.1 4.7-6.2L36 31H4Z" stroke="#E9D7AE" stroke-width="1.7" stroke-linejoin="round"/><path d="m14.2 14 2.2 3.1 2.8-1.6 2.6 3.3M7 34h26" stroke="#A8C2B2" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+          <span><span class="brand-name">VolcanoReserve</span><span class="brand-location">Volcano Ridge Lodge</span></span>
+        </a>
+        <a class="mobile-brand" href="index.html" aria-label="VolcanoReserve dashboard">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M4 29.5 14.2 14l5 7.1 4.7-6.2L36 31H4Z" stroke="#E9D7AE" stroke-width="1.7" stroke-linejoin="round"/><path d="m14.2 14 2.2 3.1 2.8-1.6 2.6 3.3M7 34h26" stroke="#A8C2B2" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+          <span class="brand-name">VolcanoReserve</span>
+        </a>
+      </div>
+      <div class="nav-caption">Lodge operations</div>
+      <nav class="side-nav">
+        <a href="index.html" aria-current="page"><span class="nav-icon" aria-hidden="true">⌂</span>Overview</a>
+        <a href="rooms.html"><span class="nav-icon" aria-hidden="true">▤</span>Rooms</a>
+        <a href="reservations.html"><span class="nav-icon" aria-hidden="true">▣</span>Reservations</a>
+        <a href="activities.html"><span class="nav-icon" aria-hidden="true">⌁</span>Activities</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="staff-card"><strong>Staff operations</strong><p>Reservation and activity records are managed in one place.</p></div>
+        <div class="sidebar-foot">Volcano Ridge Lodge &amp; Tours · Northern Province, Rwanda</div>
+      </div>
+    </aside>
+    <div class="main-column">
+      <header class="topbar">
+        <div class="breadcrumbs">Lodge operations <span aria-hidden="true">/</span> <strong>Overview</strong></div>
+        <div class="topbar-right"><span class="connection-label" data-connection>Checking service</span><span class="staff-link">Staff: <span data-staff-name>—</span></span><a class="staff-link" id="logoutButton" href="login.html">Sign out</a></div>
+      </header>
+      <main class="content" id="main">
+        <div class="page-heading">
+          <div><div class="eyebrow">Daily operations</div><h1>Good morning, team.</h1><p class="page-subtitle">A clear view of today's lodge activity and what's arriving next.</p></div>
+          <div class="heading-actions"><a class="button button-secondary" href="reservations.html">View reservations <span aria-hidden="true">↗</span></a><a class="button button-primary" href="reservations.html#new">+ New reservation</a></div>
+        </div>
+        <div class="notice" role="note"><span class="notice-icon" aria-hidden="true">i</span><p data-notice-text></p></div>
+        <section class="dashboard-intro" aria-label="Lodge date and location">
+          <div class="intro-copy">
+            <div class="eyebrow">Volcano Ridge · Northern Province</div>
+            <h2>Steady footing for a full house.</h2>
+            <p>Today's arrivals, room readiness and guided outings in one practical view.</p>
+            <span class="date-pill"><span aria-hidden="true">◷</span><span data-today>Friday, 4 December 2026</span></span>
+          </div>
+          <div class="ridge-art" aria-hidden="true">
+            <svg viewBox="0 0 360 170" fill="none">
+              <path d="M8 135 83 63l29 28 44-62 48 73 37-41 110 75" stroke="#E7D7B3" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="m138 53 18-24 16 24M159 31l-8 12 9 2 7 11" stroke="#D3B578" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M6 144c49-20 90-18 134-4 43 14 83 13 119-1 35-13 67-13 95-1M11 157c50-13 91-11 130 1 44 14 91 12 130-1 31-10 58-10 82-3" stroke="#C1D0BC" stroke-opacity=".62" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="267" cy="32" r="13" stroke="#D5B879" stroke-opacity=".8"/>
+              <circle cx="267" cy="32" r="20" stroke="#D5B879" stroke-opacity=".35"/>
+            </svg>
+          </div>
+        </section>
+        <section class="grid metric-grid" aria-label="Today's key figures">
+          <article class="metric-card"><div class="metric-label">Rooms in lodge</div><div class="metric-value" data-metric="totalRooms">—</div><div class="metric-note">Registered room inventory</div></article>
+          <article class="metric-card"><div class="metric-label">Ready to welcome</div><div class="metric-value" data-metric="availableRooms">—</div><div class="metric-note"><span class="metric-accent"></span><span data-metric="reservedRooms">—</span> reserved · <span data-metric="maintenanceRooms">—</span> in maintenance</div></article>
+          <article class="metric-card"><div class="metric-label">Upcoming arrivals</div><div class="metric-value" data-metric="upcomingArrivals">—</div><div class="metric-note">From active reservations</div></article>
+          <article class="metric-card"><div class="metric-label">Activities this week</div><div class="metric-value" data-metric="activitiesThisWeek">—</div><div class="metric-note"><span data-metric="fullActivities">—</span> at capacity</div></article>
+        </section>
+        <section class="grid two-column" aria-label="Reservations and activity capacity">
+          <article class="panel">
+            <div class="panel-head"><div><h2 class="panel-title">Next arrivals &amp; departures</h2><p class="panel-kicker">Upcoming guest movements from active reservations</p></div><a class="text-link" href="reservations.html">All reservations →</a></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th scope="col">Guest</th><th scope="col">Room</th><th scope="col">Dates</th><th scope="col">Status</th></tr></thead>
+                <tbody id="arrivalsBody"><tr><td colspan="4">Loading reservations…</td></tr></tbody>
+              </table>
+            </div>
+          </article>
+          <div class="side-panel-stack">
+            <article class="panel">
+              <div class="panel-head"><div><h2 class="panel-title">Activity capacity</h2><p class="panel-kicker">Places booked against available seats</p></div><a class="text-link" href="activities.html">Schedule →</a></div>
+              <div class="panel-body"><div class="capacity-list" id="capacityList">Loading activity capacity…</div></div>
+            </article>
+            <article class="panel">
+              <div class="panel-head"><div><h2 class="panel-title">On the horizon</h2><p class="panel-kicker">Next scheduled moments</p></div></div>
+              <div class="panel-body"><div class="quick-list"><p class="panel-kicker">Upcoming activities are shown from the current database schedule.</p><a class="text-link" href="activities.html">View activity schedule →</a></div></div>
+            </article>
+          </div>
+        </section>
+        <footer class="page-footer"><span>VolcanoReserve · Staff operations</span><span>Version 1.0 · Live database records</span></footer>
+      </main>
+    </div>
+  </div>
+  <div class="toast-region" aria-live="polite" aria-atomic="false"></div>
+</body>
+</html>

@@ -9,6 +9,7 @@ node_modules/
 # Database backups
 backups/
 *.sql
+!database/init.sql
 *.dump
 
 # Logs

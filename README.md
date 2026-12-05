@@ -1,37 +1,68 @@
 # VolcanoReserve
 
-VolcanoReserve is a reservation management system
-designed for a fictional hospitality business,
-Volcano Ridge Lodge & Tours.
+VolcanoReserve is a staff reservation system for Volcano Ridge Lodge & Tours.
+It manages rooms, guest stays, scheduled activities, and tour participants.
 
-## Project Objectives
+## Application structure
 
-- Manage room reservations.
-- Manage tour bookings.
-- Check room availability.
-- Monitor tour capacity.
-- Provide a centralised reservation platform.
+- `frontend/`: HTML, CSS, and browser JavaScript served by Nginx.
+- `backend/`: Node.js JSON API; Nginx forwards `/api/` requests to it.
+- `database/init.sql`: MySQL schema, loaded the first time the database volume is created.
+- `docker-compose.yml`: runs the frontend, API, and MySQL database together.
 
-## Technology Stack
+The database relationships are:
 
-- Frontend: HTML, CSS, Bootstrap and JavaScript
-- Backend: Node.js
-- Database: MySQL
-- Web Server: Nginx
-- Version Control: Git and GitHub
-- Containerisation: Docker
-- Orchestration: Kubernetes
-- Operating System: Ubuntu Linux
+- A guest can have multiple room reservations and tour bookings.
+- Each room reservation belongs to one guest and one room.
+- Each tour booking belongs to one guest and one activity.
+- A staff user can have multiple login sessions; deleting a staff user deletes those sessions.
 
-## Project Structure
+## Run the application
 
-- scripts/: Bash automation scripts
-- backups/: Database backup storage
-- README.md: Project documentation
+1. In the root `.env` file, set `BOOTSTRAP_ADMIN_USERNAME` and
+   `BOOTSTRAP_ADMIN_PASSWORD`. Use a unique password with at least 12 characters.
+   The password is stored as a scrypt hash. Optionally set
+   `BOOTSTRAP_STAFF_USERNAME` and `BOOTSTRAP_STAFF_PASSWORD` to create a staff
+   account too. Bootstrap never changes an account that already exists.
+2. Start the stack with `docker compose up --build`.
+3. Open `http://localhost:8080` (or the configured `FRONTEND_PORT`) and sign in
+   with that administrator account.
 
-## Development Status
+The database initialization script runs only when MySQL creates a new data
+volume. If the schema changes on an existing installation, apply the required
+migration to that database; restarting Compose does not rerun `init.sql`.
 
-The project environment has been prepared.
-Linux administration, networking configuration
-and Git version control activities are being
-implemented as part of the DevOps project.
+## Admin and staff sign-in
+
+Both accounts use the same sign-in page. In this local setup, open
+`http://localhost:8082/login.html` (or replace `8082` with the configured
+`FRONTEND_PORT`).
+
+- Admin username: `admin` (`BOOTSTRAP_ADMIN_USERNAME`)
+- Staff username: `staff` (`BOOTSTRAP_STAFF_USERNAME`)
+- Set the admin password in the local root `.env` as `BOOTSTRAP_ADMIN_PASSWORD`.
+- Set the staff password there as `BOOTSTRAP_STAFF_PASSWORD`.
+
+Passwords are intentionally kept out of this README and source control. Use
+unique passwords of at least 12 characters. Bootstrap creates missing accounts
+only; changing a bootstrap password in `.env` does not change the password of
+an account that already exists.
+
+## Forms and API
+
+Staff sign-in establishes a server-side session stored in MySQL. Room, stay,
+activity, and participant forms submit JSON to the API. The API validates inputs,
+checks room-date conflicts and activity capacity, then writes records in a
+transaction where related guest and booking rows must stay consistent.
+
+The dashboard, rooms, reservations, and activities pages use these API routes:
+
+- `POST /api/login`, `GET /api/session`, `POST /api/logout`
+- `GET /api/dashboard`
+- `GET/POST /api/rooms`, `PUT /api/rooms/:id`
+- `GET/POST /api/reservations`, `PUT /api/reservations/:id`,
+  `PATCH /api/reservations/:id/cancel`
+- `GET/POST /api/activities`, `PUT /api/activities/:id`
+- `GET/POST /api/tour-bookings`, `PATCH /api/tour-bookings/:id/cancel`
+
+`GET /api/health` checks both the API and its database connection.
