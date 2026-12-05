@@ -32,21 +32,22 @@ The database initialization script runs only when MySQL creates a new data
 volume. If the schema changes on an existing installation, apply the required
 migration to that database; restarting Compose does not rerun `init.sql`.
 
-## Admin and staff sign-in
+## Lecturer demo login
 
-Both accounts use the same sign-in page. In this local setup, open
-`http://localhost:8082/login.html` (or replace `8082` with the configured
-`FRONTEND_PORT`).
+The project is **VolcanoReserve**. It supports Admin and Staff accounts; there
+is no separate Lecturer account or role. A lecturer can use either demo account
+on the shared sign-in page: `http://localhost:8082/login.html` (or replace
+`8082` with the configured `FRONTEND_PORT`).
 
 - Admin username: `admin` (`BOOTSTRAP_ADMIN_USERNAME`)
 - Staff username: `staff` (`BOOTSTRAP_STAFF_USERNAME`)
-- Set the admin password in the local root `.env` as `BOOTSTRAP_ADMIN_PASSWORD`.
-- Set the staff password there as `BOOTSTRAP_STAFF_PASSWORD`.
+- Admin password: the value of `BOOTSTRAP_ADMIN_PASSWORD` in the local root `.env`.
+- Staff password: the value of `BOOTSTRAP_STAFF_PASSWORD` in the local root `.env`.
 
-Passwords are intentionally kept out of this README and source control. Use
-unique passwords of at least 12 characters. Bootstrap creates missing accounts
-only; changing a bootstrap password in `.env` does not change the password of
-an account that already exists.
+Actual passwords are intentionally kept out of this README and source control.
+Use unique passwords of at least 12 characters. Bootstrap creates missing
+accounts only; changing a bootstrap password in `.env` does not change the
+password of an account that already exists.
 
 ## Forms and API
 
