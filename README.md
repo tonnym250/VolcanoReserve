@@ -38,11 +38,9 @@ The project is **VolcanoReserve**. It supports Admin and Staff accounts; there
 is no separate Lecturer account or role. A lecturer can use either demo account
 on the shared sign-in page: `http://localhost:8082/login.html` (or replace
 `8082` with the configured `FRONTEND_PORT`).
-
-- Admin username: `admin` (`YXbWFtFNQbOK0fW9qlPqAp4f0iSzsfw58sbCIY64BII`)
-- Staff username: `staff` (`DW8pXiCj8x-XHslSztYqZw6hu9q3kNcoTM5QxRrPZq4`)
-- Admin password: the value of `BOOTSTRAP_ADMIN_PASSWORD` in the local root `.env`.
-- Staff password: the value of `BOOTSTRAP_STAFF_PASSWORD` in the local root `.env`.
+sample data:
+- Admin username: `admin` password: (`YXbWFtFNQbOK0fW9qlPqAp4f0iSzsfw58sbCIY64BII`)
+- Staff username: `staff` password: (`DW8pXiCj8x-XHslSztYqZw6hu9q3kNcoTM5QxRrPZq4`)
 
 Actual passwords are intentionally kept out of this README and source control.
 Use unique passwords of at least 12 characters. Bootstrap creates missing
