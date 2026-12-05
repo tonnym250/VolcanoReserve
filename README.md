@@ -39,8 +39,8 @@ is no separate Lecturer account or role. A lecturer can use either demo account
 on the shared sign-in page: `http://localhost:8082/login.html` (or replace
 `8082` with the configured `FRONTEND_PORT`).
 
-- Admin username: `admin` (`BOOTSTRAP_ADMIN_USERNAME`)
-- Staff username: `staff` (`BOOTSTRAP_STAFF_USERNAME`)
+- Admin username: `admin` (`YXbWFtFNQbOK0fW9qlPqAp4f0iSzsfw58sbCIY64BII`)
+- Staff username: `staff` (`DW8pXiCj8x-XHslSztYqZw6hu9q3kNcoTM5QxRrPZq4`)
 - Admin password: the value of `BOOTSTRAP_ADMIN_PASSWORD` in the local root `.env`.
 - Staff password: the value of `BOOTSTRAP_STAFF_PASSWORD` in the local root `.env`.
 
